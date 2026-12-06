@@ -1,0 +1,5 @@
+body { margin: 0; }
+a { text-decoration: none; color: inherit; }
+.markdown h1, .markdown h2, .markdown h3 { line-height: 1.25; }
+.markdown pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; overflow-x: auto; }
+.markdown code { background: #eef2ff; padding: 2px 4px; border-radius: 4px; }

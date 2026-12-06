@@ -1,0 +1,12 @@
+__pycache__
+*.pyc
+*.db
+itsm.db*
+attachments/
+.venv/
+venv/
+.env
+.env.*
+tests/
+.pytest_cache/
+docker-compose.yml

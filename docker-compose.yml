@@ -1,0 +1,51 @@
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DB_BACKEND: ${DB_BACKEND:-sqlite}
+      SQLITE_PATH: /data/itsm.db
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-supportsphere}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      AI_PROVIDER: ${AI_PROVIDER:-mock}
+      AI_API_KEY: ${AI_API_KEY:-}
+      CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      ATTACHMENT_DIR: /data/attachments
+    volumes:
+      - sqlite-data:/data
+    depends_on:
+      mongo:
+        condition: service_healthy
+        required: false
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_started
+    ports:
+      - "8080:80"
+
+  mongo:
+    image: mongo:7
+    profiles: ["mongodb"]
+    environment:
+      MONGO_INITDB_DATABASE: supportsphere
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  sqlite-data:
+  mongo-data:
